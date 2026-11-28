@@ -75,3 +75,22 @@ main article .footer .positive-score {
     font-weight: bold;
     line-height: 1.75rem;
 }
+
+main .comments .comment {
+    margin-bottom: 1.25rem;
+}
+
+main .post-tags {
+    margin-bottom: 1.5rem;
+}
+
+main .comments .information {
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+}
+
+main .comments .body {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
