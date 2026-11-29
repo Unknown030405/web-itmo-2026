@@ -8,7 +8,6 @@ import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.util.Date;
 import java.util.List;
-import java.util.Set;
 
 /** @noinspection unused*/
 @Entity
@@ -44,8 +43,8 @@ public class Post {
     @JoinTable(name = "post_tag",
             joinColumns = @JoinColumn(name = "post_id"),
             inverseJoinColumns = @JoinColumn(name = "tag_id"))
-    @OrderBy("name ASC")
-    private Set<Tag> tags;
+    @OrderColumn(name = "tag_position")
+    private List<Tag> tags;
 
     public long getId() {
         return id;
@@ -95,11 +94,11 @@ public class Post {
         this.comments = comments;
     }
 
-    public Set<Tag> getTags() {
+    public List<Tag> getTags() {
         return tags;
     }
 
-    public void setTags(Set<Tag> tags) {
+    public void setTags(List<Tag> tags) {
         this.tags = tags;
     }
 }

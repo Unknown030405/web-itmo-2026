@@ -9,8 +9,8 @@ import ru.itmo.wp.form.PostForm;
 import ru.itmo.wp.repository.PostRepository;
 import ru.itmo.wp.repository.TagRepository;
 
+import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -40,7 +40,7 @@ public class PostService {
         post.setTitle(form.getTitle());
         post.setText(form.getText());
 
-        Set<Tag> tags = new LinkedHashSet<>();
+        List<Tag> tags = new ArrayList<>();
         Set<String> usedNames = new HashSet<>();
         for (String name : form.getTagNames()) {
             if (usedNames.add(name.toLowerCase(Locale.ROOT))) {
