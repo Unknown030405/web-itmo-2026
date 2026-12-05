@@ -1,4 +1,4 @@
-import React, {useCallback, useRef, useState} from 'react';
+import React, {useRef, useState} from 'react';
 
 const Enter = ({users, setUser, setPage}) => {
 
@@ -7,12 +7,13 @@ const Enter = ({users, setUser, setPage}) => {
     const [error, setError] = useState(null)
 
 
-    const onEnter = useCallback(() => {
+    const onEnter = () => {
         const login = loginInputRef.current.value
         const password = passwordInputRef.current.value
 
         if (login.trim().length === 0 || password.length === 0) {
             setError('Password or login could not be empty')
+            return
         }
         const loggedIn = users.find((user) => user.login === login)
         if (!loggedIn){
@@ -21,7 +22,7 @@ const Enter = ({users, setUser, setPage}) => {
             setUser(loggedIn)
             setPage('index')
         }
-    }, [])
+    }
 
     return (
         <div className="enter form-box">

@@ -1,0 +1,31 @@
+.comments {
+    margin-bottom: 2rem;
+}
+
+.comments h2 {
+    color: var(--caption-color);
+    font-size: 1.25rem;
+}
+
+.comment {
+    border-top: 1px solid var(--border-color);
+    padding: 0.75rem 0;
+}
+
+.comment-author {
+    color: var(--caption-color);
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+.comment-text {
+    white-space: pre-wrap;
+}
+
+.comment-form .field .value {
+    width: 100%;
+}
+
+.comment-form textarea {
+    min-height: 6rem;
+}
