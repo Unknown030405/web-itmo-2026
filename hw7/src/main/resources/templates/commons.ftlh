@@ -49,12 +49,8 @@
             <#else>
                 <#list notices as listedNotice>
                     <section>
-                        <div class="body notice">
-                            ${listedNotice.content}
-                        </div>
-                        <div class="footer notice">
-                            ${listedNotice.creationTime}
-                        </div>
+                        <div class="body">${listedNotice.content}</div>
+                        <div class="footer">${listedNotice.creationTime}</div>
                     </section>
                 </#list>
             </#if>

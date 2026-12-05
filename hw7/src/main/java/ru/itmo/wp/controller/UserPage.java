@@ -15,8 +15,13 @@ public class UserPage extends Page {
     }
 
     @GetMapping("/user/{id}")
-    public String user(@PathVariable long id, Model model) {
-        model.addAttribute("profileUser", userService.findById(id));
+    public String user(@PathVariable String id, Model model) {
+        try {
+            long longId = Long.parseLong(id);
+            model.addAttribute("profileUser", userService.findById(longId));
+        } catch (NumberFormatException e) {
+            model.addAttribute("profileUser", null);
+        }
         return "UserPage";
     }
 }
